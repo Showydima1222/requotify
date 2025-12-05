@@ -1,0 +1,32 @@
+from typing import Any
+from base_plugin import BasePlugin, HookResult, HookStrategy
+
+__name__ = "Requotify"
+__description__ = "https://github.com/Showydima1222/requotify"
+__version__ = "renewed-1.0.0-alpha1"
+__id__ = "showyrequotify2"
+__author__ = "@showydima"
+__icon__ = "requotly/0"
+__min_version__ = "12.0.0"
+
+class RequotifyPlugin(BasePlugin):
+    def on_plugin_load(self):
+        ...
+
+    def on_send_message_hook(self, account: int, params: Any) -> HookResult:
+        # Called when a message is about to be sent by the client
+        # `params` is an object (SendMessagesHelper.SendMessageParams) containing message details
+        result = HookResult()
+    
+        if hasattr(params, 'message') and isinstance(params.message, str):
+            # self.log(f"Intercepted on_send_message_hook for message: {params.message[:30]}")
+            if params.message.startswith(".q"):
+                ...
+            # Example: Modify message parameters
+            # if params.message.startswith(".shrug"):
+            #     params.message = params.message.replace(".shrug", "¯\\_(ツ)_/¯")
+            #     result.strategy = HookStrategy.MODIFY
+            #     result.params = params # Assign the modified params object back
+            pass
+    
+        return result
